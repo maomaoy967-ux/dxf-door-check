@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dxf-door-check"
+version = "0.1.0"
+description = "Detect switch/outlet intrusions into expanded door openings in DXF plans and mark conflicts non-destructively."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "ezdxf>=1.4",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+
+[project.scripts]
+dxf-door-check = "dxf_door_check.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["dxf_door_check*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
